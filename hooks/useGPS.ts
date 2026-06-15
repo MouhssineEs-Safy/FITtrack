@@ -54,7 +54,11 @@ export function useGPS(isTracking: boolean) {
       }
     }
 
-    startTracking();
+    startTracking().catch((error) => {
+      setErrorMsg(
+        error instanceof Error ? error.message : "Failed to start GPS tracking",
+      );
+    });
 
     // 7. الـ Cleanup Function: غير كيسالي المستخدم حصة الجري أو يخرج، كينقطع الاتصال بالـ GPS فوراً للحفاظ على البطارية
     return () => {
