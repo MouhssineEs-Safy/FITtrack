@@ -18,9 +18,7 @@ export default function SessionPage() {
       <View style={styles.mapContainer}>
         <Image
           source={{
-            uri:
-              "https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/-7.6,33.5,14,0/600x600?access_token=mock" ||
-              "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400",
+            uri: "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400",
           }}
           style={styles.mapMock}
         />
