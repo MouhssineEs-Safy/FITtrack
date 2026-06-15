@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
+  Alert,
   Linking,
   StyleSheet,
   Text,
@@ -16,15 +17,24 @@ interface Props {
 }
 
 export default function PermissionGate({ isGranted, title, children }: Props) {
+  const [settingsError, setSettingsError] = useState<string | null>(null);
+
+  // 3. دالة كتفتح إعدادات التلفون الحقيقية نيشان (Settings) باش المستخدم يلا بغا يفتح الإذن بيدو
+  const openSettings = useCallback(() => {
+    Linking.openSettings().catch((error: unknown) => {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Unable to open device settings";
+      setSettingsError(message);
+      Alert.alert("Error", message);
+    });
+  }, []);
+
   // 2. إذا كان الإذن مقبول تماماً، البوابة كتدوز المستخدم وتخليه يشوف الشاشة ديالو عادي (children)
   if (isGranted === true) {
     return <>{children}</>;
   }
-
-  // 3. دالة كتفتح إعدادات التلفون الحقيقية نيشان (Settings) باش المستخدم يلا بغا يفتح الإذن بيدو
-  const openSettings = () => {
-    Linking.openSettings();
-  };
 
   // 4. واجهة التحذير فاش كيكون الإذن مرفوض
   return (
@@ -40,6 +50,10 @@ export default function PermissionGate({ isGranted, title, children }: Props) {
       <TouchableOpacity style={styles.button} onPress={openSettings}>
         <Text style={styles.buttonText}>Open Device Settings</Text>
       </TouchableOpacity>
+
+      {settingsError && (
+        <Text style={styles.errorText}>{settingsError}</Text>
+      )}
     </View>
   );
 }
@@ -80,5 +94,11 @@ const styles = StyleSheet.create({
     color: "#ff5e62",
     fontSize: 16,
     fontWeight: "bold",
+  },
+  errorText: {
+    color: "#ff5e62",
+    fontSize: 13,
+    marginTop: 16,
+    textAlign: "center",
   },
 });
