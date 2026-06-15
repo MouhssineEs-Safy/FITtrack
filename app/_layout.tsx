@@ -2,6 +2,7 @@
 import { Tabs } from "expo-router";
 // 2. كنجيبو نظام الألوان والنوافذ الآمنة (SafeArea) باش الكود ما يتغطاش بالـ Notch د الآيفون أو الكاميرا د الأندرويد
 import { StatusBar } from "expo-status-bar";
+import { Colors } from "@/constants/theme";
 
 export default function RootLayout() {
   return (
@@ -14,13 +15,13 @@ export default function RootLayout() {
         screenOptions={{
           headerShown: false, // حيد الشريط الفوقاني (Header) باش نتحكمو فالتصميم براحتنا
           tabBarStyle: {
-            backgroundColor: "#1a1a1a", // لون الشريط السفلي (Dark Charcoal) متناسق مع التصميم الداكن
-            borderTopColor: "#2d2d2d", // خط رمادي خفيف جداً كيفصل الشاشة على الـ Tabs
+            backgroundColor: Colors.tabBar, // لون الشريط السفلي (Dark Charcoal) متناسق مع التصميم الداكن
+            borderTopColor: Colors.tabBarBorder, // خط رمادي خفيف جداً كيفصل الشاشة على الـ Tabs
             paddingBottom: 5, // مساحة خفيفة لتحت باش يجي مريح للعين
             height: 60, // طول الـ Navigation Bar باش يبان فخم
           },
-          tabBarActiveTintColor: "#ffffff", // لون الكتابة والأيقونة فاش كيكون المستخدم ضاغط على الـ Tab (أبيض ناصع)
-          tabBarInactiveTintColor: "#666666", // لون الكتابة والأيقونة فاش كيكون الـ Tab ما منشطش (رمادي خافت)
+          tabBarActiveTintColor: Colors.text.light, // لون الكتابة والأيقونة فاش كيكون المستخدم ضاغط على الـ Tab (أبيض ناصع)
+          tabBarInactiveTintColor: Colors.text.secondary, // لون الكتابة والأيقونة فاش كيكون الـ Tab ما منشطش (رمادي خافت)
         }}
       >
         {/* 5. ربط الشاشات الثلاثة بالـ Layout مع تسمية العناوين اللي غتبان لتحت */}

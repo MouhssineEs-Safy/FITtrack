@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  Dimensions,
   FlatList,
   Image,
   Modal,
@@ -13,36 +12,62 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import ExerciseCard from "@/components/ExerciseCard";
+import { Colors } from "@/constants/theme";
+import { containerLight } from "@/constants/styles";
 
-const { width } = Dimensions.get("window");
+const EXERCISES = [
+  {
+    icon: "footsteps" as const,
+    iconColor: Colors.brand,
+    backgroundColor: "#F3FAF5",
+    label: "Steps",
+    value: "12,345 Steps",
+  },
+  {
+    icon: "walk" as const,
+    iconColor: Colors.accent.blue,
+    backgroundColor: "#F0F6FB",
+    label: "Running",
+    value: "5.2 km",
+    route: "/session" as const,
+  },
+  {
+    icon: "bicycle" as const,
+    iconColor: Colors.accent.purple,
+    backgroundColor: "#FAF4FC",
+    label: "Cycling",
+    value: "15.8 km",
+    route: "/session" as const,
+  },
+];
+
+const NOTIFICATIONS = [
+  {
+    id: "1",
+    title: "Goal Achieved! 🎉",
+    message: "You completed your 10,000 steps today.",
+    time: "2m ago",
+  },
+  {
+    id: "2",
+    title: "Workout Reminder 🏋️‍♂️",
+    message: "Time for your afternoon cycling session.",
+    time: "1h ago",
+  },
+  {
+    id: "3",
+    title: "Progress Update 📈",
+    message: "You are 70% close to completing this week's goal.",
+    time: "Yesterday",
+  },
+];
 
 export default function HomePage() {
   const router = useRouter();
 
   // State للتحكم فـ فتح وقفل نافذة الإشعارات
   const [isNotificationVisible, setIsNotificationVisible] = useState(false);
-
-  // بيانات الإشعارات المزيفة
-  const fakeNotifications = [
-    {
-      id: "1",
-      title: "Goal Achieved! 🎉",
-      message: "You completed your 10,000 steps today.",
-      time: "2m ago",
-    },
-    {
-      id: "2",
-      title: "Workout Reminder 🏋️‍♂️",
-      message: "Time for your afternoon cycling session.",
-      time: "1h ago",
-    },
-    {
-      id: "3",
-      title: "Progress Update 📈",
-      message: "You are 70% close to completing this week's goal.",
-      time: "Yesterday",
-    },
-  ];
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
@@ -69,7 +94,7 @@ export default function HomePage() {
             style={styles.iconButton}
             onPress={() => setIsNotificationVisible(true)}
           >
-            <Ionicons name="notifications" size={24} color="#000" />
+            <Ionicons name="notifications" size={24} color={Colors.text.primary} />
             <View style={styles.badge} />
           </TouchableOpacity>
         </View>
@@ -100,7 +125,7 @@ export default function HomePage() {
               onPress={() => router.push("/session")}
             >
               <Text style={styles.startButtonText}>Start Workout</Text>
-              <Ionicons name="chevron-forward" size={16} color="#fff" />
+              <Ionicons name="chevron-forward" size={16} color={Colors.text.light} />
             </TouchableOpacity>
           </View>
 
@@ -120,7 +145,7 @@ export default function HomePage() {
             onPress={() => router.push("/history")}
           >
             <Text style={styles.seeAllText}>See all</Text>
-            <Ionicons name="chevron-forward" size={14} color="#666" />
+            <Ionicons name="chevron-forward" size={14} color={Colors.text.secondary} />
           </TouchableOpacity>
         </View>
         {/* HORIZONTAL SLIDER */}
@@ -129,77 +154,49 @@ export default function HomePage() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.gridContainer}
         >
-          {/* Steps Card */}
-          <TouchableOpacity
-            style={[styles.gridCard, { backgroundColor: "#F3FAF5" }]}
-          >
-            <View style={styles.iconCircle}>
-              <Ionicons name="footsteps" size={20} color="#A2E025" />
-            </View>
-            <Text style={styles.cardTypeName}>Steps</Text>
-            <Text style={styles.cardValue}>12,345 Steps</Text>
-            <View style={styles.cardArrow}>
-              <Ionicons name="chevron-forward" size={14} color="#000" />
-            </View>
-          </TouchableOpacity>
-
-          {/* Running Card -> كيربط لـ شاشة التتبع */}
-          <TouchableOpacity
-            style={[styles.gridCard, { backgroundColor: "#F0F6FB" }]}
-            onPress={() => router.push("/session")}
-          >
-            <View style={styles.iconCircle}>
-              <Ionicons name="walk" size={20} color="#29F" />
-            </View>
-            <Text style={styles.cardTypeName}>Running</Text>
-            <Text style={styles.cardValue}>5.2 km</Text>
-            <View style={styles.cardArrow}>
-              <Ionicons name="chevron-forward" size={14} color="#000" />
-            </View>
-          </TouchableOpacity>
-
-          {/* Cycling Card -> كيربط لـ شاشة التتبع */}
-          <TouchableOpacity
-            style={[styles.gridCard, { backgroundColor: "#FAF4FC" }]}
-            onPress={() => router.push("/session")}
-          >
-            <View style={styles.iconCircle}>
-              <Ionicons name="bicycle" size={20} color="#A4F" />
-            </View>
-            <Text style={styles.cardTypeName}>Cycling</Text>
-            <Text style={styles.cardValue}>15.8 km</Text>
-            <View style={styles.cardArrow}>
-              <Ionicons name="chevron-forward" size={14} color="#000" />
-            </View>
-          </TouchableOpacity>
+          {EXERCISES.map((exercise) => (
+            <ExerciseCard
+              key={exercise.label}
+              icon={exercise.icon}
+              iconColor={exercise.iconColor}
+              backgroundColor={exercise.backgroundColor}
+              label={exercise.label}
+              value={exercise.value}
+              onPress={
+                exercise.route
+                  ? () => router.push(exercise.route)
+                  : undefined
+              }
+            />
+          ))}
         </ScrollView>
       </ScrollView>
 
       {/* 5️⃣ CUSTOM BOTTOM TAB BAR */}
       <View style={styles.bottomTabBar}>
         <TouchableOpacity style={[styles.tabItem, styles.activeTab]}>
-          <Ionicons name="home" size={24} color="#A2E025" />
+          <Ionicons name="home" size={24} color={Colors.brand} />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.tabItem}
           onPress={() => router.push("/session")}
         >
-          <Ionicons name="barbell-outline" size={24} color="#FFF" />
+          <Ionicons name="barbell-outline" size={24} color={Colors.text.light} />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.tabItem}
           onPress={() => router.push("/history")}
         >
-          <Ionicons name="calendar-outline" size={24} color="#FFF" />
+          <Ionicons name="calendar-outline" size={24} color={Colors.text.light} />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.tabItem}
           onPress={() => router.push("/profile")}
         >
-          <Ionicons name="person-outline" size={24} color="#FFF" />
+          <Ionicons name="person-outline" size={24} color={Colors.text.light} />
         </TouchableOpacity>
       </View>
 
@@ -214,17 +211,17 @@ export default function HomePage() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Notifications</Text>
               <TouchableOpacity onPress={() => setIsNotificationVisible(false)}>
-                <Ionicons name="close-circle" size={28} color="#000" />
+                <Ionicons name="close-circle" size={28} color={Colors.text.primary} />
               </TouchableOpacity>
             </View>
 
             <FlatList
-              data={fakeNotifications}
+              data={NOTIFICATIONS}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => (
                 <View style={styles.notificationItem}>
                   <View style={styles.notifIconBg}>
-                    <Ionicons name="flash" size={18} color="#A2E025" />
+                    <Ionicons name="flash" size={18} color={Colors.brand} />
                   </View>
                   <View style={styles.notifBody}>
                     <Text style={styles.notifTitle}>{item.title}</Text>
@@ -242,7 +239,7 @@ export default function HomePage() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
+  container: containerLight,
   scrollContent: { paddingHorizontal: 20, paddingBottom: 120 },
   header: {
     flexDirection: "row",
@@ -254,13 +251,13 @@ const styles = StyleSheet.create({
   userInfo: { flexDirection: "row", alignItems: "center" },
   avatar: { width: 50, height: 50, borderRadius: 25, marginRight: 15 },
   welcomeText: { justifyContent: "center" },
-  subGreeting: { fontSize: 14, color: "#888" },
-  mainGreeting: { fontSize: 22, fontWeight: "bold", color: "#000" },
+  subGreeting: { fontSize: 14, color: Colors.text.muted },
+  mainGreeting: { fontSize: 22, fontWeight: "bold", color: Colors.text.primary },
   iconButton: {
     width: 45,
     height: 45,
     borderRadius: 22.5,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: Colors.bg.muted,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -271,21 +268,21 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#A2E025",
+    backgroundColor: Colors.brand,
   },
 
   progressCard: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#F7F7F7",
+    backgroundColor: Colors.bg.input,
     padding: 20,
     borderRadius: 24,
     marginBottom: 25,
   },
   progressInfo: { justifyContent: "center" },
-  progressTitle: { fontSize: 18, fontWeight: "bold", color: "#111" },
-  progressSub: { fontSize: 13, color: "#666", marginTop: 4 },
+  progressTitle: { fontSize: 18, fontWeight: "bold", color: Colors.text.dark },
+  progressSub: { fontSize: 13, color: Colors.text.secondary, marginTop: 4 },
   circularContainer: {
     width: 60,
     height: 60,
@@ -297,7 +294,7 @@ const styles = StyleSheet.create({
     height: 60,
     borderRadius: 30,
     borderWidth: 5,
-    borderColor: "#A2E025",
+    borderColor: Colors.brand,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -310,7 +307,7 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   greenBanner: {
-    backgroundColor: "#A2E025",
+    backgroundColor: Colors.brand,
     width: "100%",
     height: 180,
     borderRadius: 28,
@@ -322,21 +319,21 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: 24,
     fontWeight: "bold",
-    color: "#000",
+    color: Colors.text.primary,
     lineHeight: 28,
   },
-  bannerSub: { fontSize: 12, color: "#333", marginTop: 8, marginBottom: 15 },
+  bannerSub: { fontSize: 12, color: Colors.text.body, marginTop: 8, marginBottom: 15 },
   startButton: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#000",
+    backgroundColor: Colors.text.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 20,
     alignSelf: "flex-start",
   },
   startButtonText: {
-    color: "#fff",
+    color: Colors.text.light,
     fontSize: 13,
     fontWeight: "bold",
     marginRight: 5,
@@ -355,46 +352,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 15,
   },
-  sectionTitle: { fontSize: 18, fontWeight: "bold", color: "#000" },
+  sectionTitle: { fontSize: 18, fontWeight: "bold", color: Colors.text.primary },
   seeAllRow: { flexDirection: "row", alignItems: "center" },
-  seeAllText: { fontSize: 13, color: "#666", marginRight: 2 },
+  seeAllText: { fontSize: 13, color: Colors.text.secondary, marginRight: 2 },
 
   gridContainer: { paddingRight: 20 },
-  gridCard: {
-    width: 125,
-    padding: 15,
-    borderRadius: 24,
-    marginRight: 15,
-    position: "relative",
-  },
-  iconCircle: {
-    width: 35,
-    height: 35,
-    borderRadius: 12,
-    backgroundColor: "#fff",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  cardTypeName: { fontSize: 12, color: "#666" },
-  cardValue: {
-    fontSize: 14,
-    fontWeight: "bold",
-    color: "#000",
-    marginTop: 2,
-    marginBottom: 15,
-  },
-  cardArrow: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: "#fff",
-    justifyContent: "center",
-    alignItems: "center",
-    position: "absolute",
-    bottom: 12,
-    right: 12,
-  },
 
   /* 🛠️ STYLES FOR BOTTOM TAB BAR */
   bottomTabBar: {
@@ -409,7 +371,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     alignItems: "center",
     paddingHorizontal: 10,
-    shadowColor: "#000",
+    shadowColor: Colors.shadow,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.3,
     shadowRadius: 10,
@@ -422,16 +384,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 22,
   },
-  activeTab: { backgroundColor: "rgba(162, 224, 37, 0.1)" },
+  activeTab: { backgroundColor: Colors.brandFaded },
 
   /* 🔔 STYLES FOR NOTIFICATIONS MODAL */
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor: Colors.overlay,
     justifyContent: "flex-end",
   },
   modalContent: {
-    backgroundColor: "#FFF",
+    backgroundColor: Colors.bg.light,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     padding: 24,
@@ -462,7 +424,7 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   notifBody: { flex: 1 },
-  notifTitle: { fontSize: 14, fontWeight: "bold", color: "#000" },
-  notifMessage: { fontSize: 13, color: "#666", marginTop: 2 },
-  notifTime: { fontSize: 11, color: "#999", marginTop: 4 },
+  notifTitle: { fontSize: 14, fontWeight: "bold", color: Colors.text.primary },
+  notifMessage: { fontSize: 13, color: Colors.text.secondary, marginTop: 2 },
+  notifTime: { fontSize: 11, color: Colors.text.hint, marginTop: 4 },
 });
