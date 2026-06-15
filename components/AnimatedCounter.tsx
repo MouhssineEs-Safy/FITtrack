@@ -6,6 +6,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { Colors } from "@/constants/theme";
 
 interface Props {
   value: number; // الرقم الحقيقي اللي جاي من الحساس (مثلا عدد الخطوات)
@@ -38,7 +39,7 @@ const styles = StyleSheet.create({
   counterText: {
     fontSize: 48, // حجم كبير بزاف وواضح للخطوات أو السعرات
     fontWeight: "900", // خط غليظ ومستقبلي
-    color: "#00ffcc", // نفس اللون النيون الأخضر الفخم د الدائرة
+    color: Colors.neon, // نفس اللون النيون الأخضر الفخم د الدائرة
     letterSpacing: -1,
   },
 });

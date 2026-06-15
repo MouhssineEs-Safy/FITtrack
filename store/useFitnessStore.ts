@@ -1,21 +1,7 @@
 import { create } from "zustand";
+import { ActiveSession, HistoryItem } from "@/types";
 
-// 1. تعريف شكل الـ Card التاريخية (نفس الـ Interface اللي خدمنا بيه فـ HistoryCard)
-interface HistoryItem {
-  id: string;
-  date: string;
-  duration: string;
-  distance: string;
-  calories: number;
-}
-
-// 2. تعريف شكل الحصة النشطة الحالية (Active Session)
-interface ActiveSession {
-  isTracking: boolean;
-  startTime: number | null;
-}
-
-// 3. الـ Interface العام للعقل المركزي (شنو غا يحفظ وشنو هما الدوال اللي غا تبدل البيانات)
+// الـ Interface العام للعقل المركزي (شنو غا يحفظ وشنو هما الدوال اللي غا تبدل البيانات)
 interface FitnessState {
   steps: number; // الخطوات اليومية
   history: HistoryItem[]; // قائمة الحصص القديمة
@@ -28,7 +14,7 @@ interface FitnessState {
   addHistoryItem: (item: HistoryItem) => void;
 }
 
-// 4. بناء الـ Store الحقيقي وتصديره ليتصل بكافة واجهات التطبيق
+// بناء الـ Store الحقيقي وتصديره ليتصل بكافة واجهات التطبيق
 export const useFitnessStore = create<FitnessState>((set) => ({
   // البيانات الإبتدائية (Initial State) f البداية كولشي خاوي أو 0
   steps: 0,

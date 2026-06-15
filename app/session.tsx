@@ -1,6 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
 import {
-  Dimensions,
   Image,
   StyleSheet,
   Text,
@@ -8,8 +7,9 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const { width } = Dimensions.get("window");
+import StatBox from "@/components/StatBox";
+import { Colors } from "@/constants/theme";
+import { containerLight, elevatedShadow } from "@/constants/styles";
 
 export default function SessionPage() {
   return (
@@ -27,7 +27,7 @@ export default function SessionPage() {
 
         {/* أزرار التحكم الفوقانية */}
         <TouchableOpacity style={styles.backButton}>
-          <Ionicons name="chevron-back" size={20} color="#000" />
+          <Ionicons name="chevron-back" size={20} color={Colors.text.primary} />
         </TouchableOpacity>
 
         <View style={styles.sessionStatusBadge}>
@@ -42,7 +42,7 @@ export default function SessionPage() {
       {/* لوحة التحكم السفلية البيضاء */}
       <View style={styles.dashboardCard}>
         <View style={styles.durationBadge}>
-          <Ionicons name="time" size={14} color="#A2E025" />
+          <Ionicons name="time" size={14} color={Colors.brand} />
           <Text style={styles.durationBadgeText}>Duration</Text>
         </View>
 
@@ -56,29 +56,8 @@ export default function SessionPage() {
 
         {/* إحصائيات المسافة والسرعة */}
         <View style={styles.statsRow}>
-          <View style={styles.statBox}>
-            <Ionicons
-              name="location"
-              size={20}
-              color="#A2E025"
-              style={{ marginBottom: 5 }}
-            />
-            <Text style={styles.statLabel}>Distance</Text>
-            <Text style={styles.statValue}>5.42</Text>
-            <Text style={styles.statUnit}>km</Text>
-          </View>
-
-          <View style={styles.statBox}>
-            <Ionicons
-              name="speedometer"
-              size={20}
-              color="#A2E025"
-              style={{ marginBottom: 5 }}
-            />
-            <Text style={styles.statLabel}>Speed</Text>
-            <Text style={styles.statValue}>12.5</Text>
-            <Text style={styles.statUnit}>km/h</Text>
-          </View>
+          <StatBox icon="location" label="Distance" value="5.42" unit="km" />
+          <StatBox icon="speedometer" label="Speed" value="12.5" unit="km/h" />
         </View>
 
         {/* أزرار التوقيف والإيقاف المؤقت */}
@@ -87,7 +66,7 @@ export default function SessionPage() {
             <Ionicons
               name="pause"
               size={18}
-              color="#000"
+              color={Colors.text.primary}
               style={{ marginRight: 8 }}
             />
             <Text style={styles.controlText}>Pause</Text>
@@ -97,7 +76,7 @@ export default function SessionPage() {
             <Ionicons
               name="square"
               size={16}
-              color="#000"
+              color={Colors.text.primary}
               style={{ marginRight: 8 }}
             />
             <Text style={styles.controlText}>Stop</Text>
@@ -109,7 +88,7 @@ export default function SessionPage() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
+  container: containerLight,
   mapContainer: { flex: 1, position: "relative" },
   mapMock: { width: "100%", height: "110%", position: "absolute", top: -50 },
   backButton: {
@@ -119,14 +98,10 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.bg.light,
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    ...elevatedShadow,
   },
   sessionStatusBadge: {
     position: "absolute",
@@ -134,7 +109,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     alignItems: "center",
   },
-  statusTitle: { fontSize: 16, fontWeight: "bold", color: "#000" },
+  statusTitle: { fontSize: 16, fontWeight: "bold", color: Colors.text.primary },
   liveIndicatorRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -144,18 +119,18 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#A2E025",
+    backgroundColor: Colors.brand,
     marginRight: 6,
   },
-  liveText: { fontSize: 11, color: "#666" },
+  liveText: { fontSize: 11, color: Colors.text.secondary },
 
   dashboardCard: {
-    backgroundColor: "#fff",
+    backgroundColor: Colors.bg.light,
     borderTopLeftRadius: 36,
     borderTopRightRadius: 36,
     paddingHorizontal: 30,
     paddingVertical: 25,
-    shadowColor: "#000",
+    shadowColor: Colors.shadow,
     shadowOffset: { width: 0, height: -10 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
@@ -164,21 +139,21 @@ const styles = StyleSheet.create({
   durationBadge: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#F5F5F5",
+    backgroundColor: Colors.bg.muted,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 12,
     alignSelf: "center",
     marginBottom: 10,
   },
-  durationBadgeText: { fontSize: 12, color: "#666", marginLeft: 4 },
+  durationBadgeText: { fontSize: 12, color: Colors.text.secondary, marginLeft: 4 },
   timerText: {
     fontSize: 54,
     fontWeight: "bold",
     fontFamily: "monospace",
     textAlign: "center",
     letterSpacing: 2,
-    color: "#000",
+    color: Colors.text.primary,
   },
   timerLabels: {
     flexDirection: "row",
@@ -186,25 +161,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
     marginBottom: 25,
   },
-  label: { fontSize: 11, color: "#999", fontWeight: "bold" },
+  label: { fontSize: 11, color: Colors.text.hint, fontWeight: "bold" },
 
   statsRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 25,
   },
-  statBox: {
-    width: "47%",
-    backgroundColor: "#FAFAFA",
-    borderRadius: 24,
-    padding: 15,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#F0F0F0",
-  },
-  statLabel: { fontSize: 12, color: "#888", marginBottom: 4 },
-  statValue: { fontSize: 24, fontWeight: "bold", color: "#000" },
-  statUnit: { fontSize: 11, color: "#666", marginTop: 2 },
 
   controlsRow: {
     flexDirection: "row",
@@ -225,10 +188,10 @@ const styles = StyleSheet.create({
     width: "47%",
     height: 56,
     borderRadius: 28,
-    backgroundColor: "#A2E025",
+    backgroundColor: Colors.brand,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
   },
-  controlText: { fontSize: 15, fontWeight: "bold", color: "#000" },
+  controlText: { fontSize: 15, fontWeight: "bold", color: Colors.text.primary },
 });

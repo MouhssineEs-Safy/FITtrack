@@ -1,4 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
+import { Colors } from "@/constants/theme";
+import { centeredContainer, containerDark } from "@/constants/styles";
 
 export default function ProfileScreen() {
   return (
@@ -11,19 +13,17 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "#121212",
-    alignItems: "center",
-    justifyContent: "center",
+    ...containerDark,
+    ...centeredContainer,
   },
   title: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#fff",
+    color: Colors.text.light,
   },
   subtitle: {
     fontSize: 16,
-    color: "#a0a0a0",
+    color: Colors.text.dim,
     marginTop: 8,
   },
 });

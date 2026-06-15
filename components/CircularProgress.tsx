@@ -8,6 +8,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { Colors } from "@/constants/theme";
 
 // 3. هنا كنرجعو الـ Circle ديال الـ SVG تقبل الأنيماسيون
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -51,7 +52,7 @@ export default function CircularProgress({ steps, targetSteps }: Props) {
           cx={radius + strokeWidth}
           cy={radius + strokeWidth}
           r={radius}
-          stroke="#2d2d2d"
+          stroke={Colors.border.dark}
           strokeWidth={strokeWidth}
           fill="transparent"
         />
@@ -60,7 +61,7 @@ export default function CircularProgress({ steps, targetSteps }: Props) {
           cx={radius + strokeWidth}
           cy={radius + strokeWidth}
           r={radius}
-          stroke="#00ffcc" // لون نيون مستقبلي فخم متناسق مع الداكن
+          stroke={Colors.neon} // لون نيون مستقبلي فخم متناسق مع الداكن
           strokeWidth={strokeWidth}
           fill="transparent"
           strokeDasharray={circumference}
@@ -94,11 +95,11 @@ const styles = StyleSheet.create({
   stepsText: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#fff",
+    color: Colors.text.light,
   },
   targetText: {
     fontSize: 12,
-    color: "#666",
+    color: Colors.text.secondary,
     marginTop: 2,
   },
 });
