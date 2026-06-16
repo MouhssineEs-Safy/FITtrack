@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 // 1. كنجيبو مكتبة الـ Location من Expo باش نتواصلو مع الـ GPS
 import * as Location from "expo-location";
 // 2. كنجيبو دالة ها فيرسين (haversine) اللي غتصاوبوها فـ utils من بعد، وهي اللي كتحسب المسافة بين نقطتين ع الخريطة
@@ -8,7 +8,7 @@ export function useGPS(isTracking: boolean) {
   // 3. حالات محليّة لحفظ حالة الإذن، والموقع السابق، والمسافة المقطوعة ف الحصة الحالية
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [distance, setDistance] = useState<number>(0); // المسافة بالـ الكيلومتر
-  const [previousCoords, setPreviousCoords] = useState<{
+  const previousCoordsRef = useRef<{
     latitude: number;
     longitude: number;
   } | null>(null);
@@ -37,18 +37,19 @@ export function useGPS(isTracking: boolean) {
             const { latitude, longitude } = location.coords;
 
             // 6. الحساب الذكي للمسافة: إذا كان كاين موقع سابق، كنحسبو المسافة بين القديم والجديد ونزيدوها على المجموع
-            if (previousCoords) {
+            const prev = previousCoordsRef.current;
+            if (prev) {
               const newDis = calculateDistance(
-                previousCoords.latitude,
-                previousCoords.longitude,
+                prev.latitude,
+                prev.longitude,
                 latitude,
                 longitude,
               );
-              setDistance((prev) => prev + newDis);
+              setDistance((d) => d + newDis);
             }
 
             // حفظ الموقع الحالي ليصبح هو الموقع السابق ف التحديث الجاي
-            setPreviousCoords({ latitude, longitude });
+            previousCoordsRef.current = { latitude, longitude };
           },
         );
       }
@@ -66,8 +67,13 @@ export function useGPS(isTracking: boolean) {
         locationSubscription.remove();
       }
     };
-  }, [isTracking, previousCoords]);
+  }, [isTracking]);
+
+  const resetTracking = () => {
+    setDistance(0);
+    previousCoordsRef.current = null;
+  };
 
   // 8. كنخرجو هاد البيانات (المسافة والخطأ إن وجد) باش نعرضوهم ف شاشة الـ Tracking
-  return { distance, errorMsg, setDistance, setPreviousCoords };
+  return { distance, errorMsg, resetTracking };
 }
