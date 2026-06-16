@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import type { ComponentProps } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -8,6 +9,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+type IoniconsName = ComponentProps<typeof Ionicons>["name"];
+
 export default function HistoryPage() {
   const historyData = [
     {
@@ -16,7 +19,7 @@ export default function HistoryPage() {
       date: "May 24, 2025",
       duration: "45:30",
       distance: "8.24",
-      icon: "walk",
+      icon: "walk" as IoniconsName,
       color: "#4A5",
     },
     {
@@ -25,7 +28,7 @@ export default function HistoryPage() {
       date: "May 22, 2025",
       duration: "1:15:20",
       distance: "32.65",
-      icon: "bicycle",
+      icon: "bicycle" as IoniconsName,
       color: "#29F",
     },
     {
@@ -34,7 +37,7 @@ export default function HistoryPage() {
       date: "May 20, 2025",
       duration: "38:10",
       distance: "6.12",
-      icon: "walk",
+      icon: "walk" as IoniconsName,
       color: "#4A5",
     },
     {
@@ -43,7 +46,7 @@ export default function HistoryPage() {
       date: "May 18, 2025",
       duration: "2:05:45",
       distance: "55.80",
-      icon: "bicycle",
+      icon: "bicycle" as IoniconsName,
       color: "#29F",
     },
     {
@@ -52,7 +55,7 @@ export default function HistoryPage() {
       date: "May 16, 2025",
       duration: "30:25",
       distance: "5.02",
-      icon: "walk",
+      icon: "walk" as IoniconsName,
       color: "#4A5",
     },
   ];
@@ -130,18 +133,6 @@ const styles = StyleSheet.create({
     marginTop: 15,
     marginBottom: 20,
   },
-
-  //   totalDistanceCard: {
-  //     backgroundColor: "#A2E025",
-  //     borderRadius: 28,
-  //     padding: 25,
-  //     flexDirection: "row",
-  //     justifyContent: "space-between",
-  //     alignItems: "center",
-  //     relative: "position",
-  //     overflow: "hidden",
-  //     marginBottom: 25,
-  //   },
 
   totalDistanceCard: {
     backgroundColor: "#A2E025",
